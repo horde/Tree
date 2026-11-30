@@ -167,7 +167,7 @@ final class Tree implements Countable
         usort($nodeIds, function (string $a, string $b) use ($property): int {
             $valueA = $this->getNodeSortValue($a, $property);
             $valueB = $this->getNodeSortValue($b, $property);
-            return strcoll($valueA, $valueB);
+            return \Horde\Util\Collation::compare($valueA, $valueB);
         });
         return $nodeIds;
     }

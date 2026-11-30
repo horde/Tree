@@ -218,7 +218,7 @@ class Horde_Tree implements Countable
             return -1;
         }
 
-        return strcoll(
+        return Horde\Util\Collation::compare(
             $this->_nodes[$a][$this->_sortCriteria],
             $this->_nodes[$b][$this->_sortCriteria]
         );
